@@ -50,15 +50,16 @@ export const SyntaxThemePicker: React.FC = () => {
       {isOpen && (
         <div
           style={{
-            position: 'absolute',
-            top: '100%',
-            right: 0,
+            // Fixed, like the other toolbar menus: the toolbar clips anything that overflows it.
+            position: 'fixed',
+            top: menuRef.current ? menuRef.current.getBoundingClientRect().bottom + 4 : 40,
+            right: Math.max(8, window.innerWidth - (menuRef.current?.getBoundingClientRect().right ?? window.innerWidth)),
             background: 'var(--surface)',
             border: '1px solid var(--border)',
             borderRadius: '6px',
             minWidth: '200px',
-            zIndex: 1000,
-            marginTop: '4px',
+            zIndex: 9999,
+            boxShadow: '0 4px 16px rgba(0,0,0,0.3)',
           }}
         >
           {THEMES.map((theme) => (

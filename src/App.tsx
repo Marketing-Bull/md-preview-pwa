@@ -193,6 +193,10 @@ export const App: React.FC = () => {
     exportHTML(html, fileName || 'document.md')
   }
 
+  function handleCopyHTML() {
+    navigator.clipboard.writeText(html).catch((err) => console.error('Copy HTML failed:', err))
+  }
+
   function handleCycleViewMode() {
     const modes: Array<'split' | 'editor' | 'preview'> = ['split', 'editor', 'preview']
     const currentIndex = modes.indexOf(viewMode)
@@ -231,6 +235,7 @@ export const App: React.FC = () => {
         onCloseAll={closeAllFiles}
         onExportHTML={handleExportHTML}
         onExportPDF={handleExportPDF}
+        onCopyHTML={handleCopyHTML}
         onShare={handleShare}
         onShowFind={() => setShowFindBar(true)}
         onShowShortcuts={() => setShowShortcuts(true)}

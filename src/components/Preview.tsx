@@ -10,7 +10,7 @@ const isHtmlFile = (name: string): boolean => {
 }
 
 export const Preview: React.FC = () => {
-  const { content, isDarkMode, fileName } = useStore()
+  const { content, isDarkMode, fileName, scrollSync } = useStore()
   const isHtml = useMemo(() => isHtmlFile(fileName), [fileName])
   const { html } = useMarkdown(isHtml ? '' : content, isDarkMode)
   const jsonResult = useJsonValidator(isHtml ? '' : content)
@@ -47,6 +47,7 @@ export const Preview: React.FC = () => {
   // the programmatic scroll event on the target pane before we unlock,
   // preventing an infinite feedback loop.
   useEffect(() => {
+    if (!scrollSync) return
     const editor = document.querySelector<HTMLTextAreaElement>('textarea.editor')
     const preview = scrollRef.current
     if (!editor || !preview) return
@@ -82,7 +83,7 @@ export const Preview: React.FC = () => {
       clearTimeout(syncingFromEditor)
       clearTimeout(syncingFromPreview)
     }
-  }, [])
+  }, [scrollSync])
 
   // HTML file preview
   if (isHtml) {

@@ -9,8 +9,8 @@ export const useHighlightTheme = () => {
       github: 'github',
       'github-dark': 'github-dark',
       monokai: 'monokai',
-      dracula: 'dracula',
-      'solarized-dark': 'solarized-dark',
+      dracula: 'base16/dracula',
+      'solarized-dark': 'base16/solarized-dark',
       'atom-one-dark': 'atom-one-dark',
       'vs-light': 'vs',
     }

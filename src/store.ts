@@ -68,6 +68,9 @@ interface AppStore {
   setShowFindBar: (show: boolean) => void
 
   // Editor
+  scrollSync: boolean
+  toggleScrollSync: () => void
+
   columnRatio: number
   setColumnRatio: (ratio: number) => void
   highlightTheme: HighlightTheme
@@ -110,6 +113,7 @@ const STORAGE_KEYS = {
   COLUMN_RATIO: 'md-preview-column-ratio',
   HIGHLIGHT_THEME: 'md-preview-highlight-theme',
   VIEW_MODE: 'md-preview-view-mode',
+  SCROLL_SYNC: 'md-preview-scroll-sync',
   AUTO_SAVE_CONTENT: 'md-preview-autosave-content',
   AUTO_SAVE_FILENAME: 'md-preview-autosave-filename',
   AUTO_SAVE_TIME: 'md-preview-autosave-time',
@@ -127,6 +131,11 @@ const STORAGE_KEYS = {
 const loadTheme = (): boolean => {
   if (typeof window === 'undefined') return true
   return localStorage.getItem(STORAGE_KEYS.THEME) !== 'light'
+}
+
+const loadScrollSync = (): boolean => {
+  if (typeof window === 'undefined') return true
+  return localStorage.getItem(STORAGE_KEYS.SCROLL_SYNC) !== 'false'
 }
 
 const loadColumnRatio = (): number => {
@@ -654,6 +663,13 @@ export const useStore = create<AppStore>((set, _get) => ({
 
   showFindBar: false,
   setShowFindBar: (show) => set({ showFindBar: show }),
+
+  scrollSync: loadScrollSync(),
+  toggleScrollSync: () => set((state) => {
+    const next = !state.scrollSync
+    localStorage.setItem(STORAGE_KEYS.SCROLL_SYNC, String(next))
+    return { scrollSync: next }
+  }),
 
   columnRatio: loadColumnRatio(),
   setColumnRatio: (ratio) => {
