@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react'
 import { useStore, ACCENT_PRESETS, type AccentPreset } from '../store'
+import { SyntaxThemePicker } from './SyntaxThemePicker'
 
 interface ToolbarProps {
   onNew: () => void
@@ -10,6 +11,7 @@ interface ToolbarProps {
   onCloseAll: () => void
   onExportHTML: () => void
   onExportPDF: () => void
+  onCopyHTML: () => void
   onShare: () => void
   onShowFind?: () => void
   onShowShortcuts?: () => void
@@ -30,6 +32,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   onCloseAll,
   onExportHTML,
   onExportPDF,
+  onCopyHTML,
   onShare,
   onShowFind,
   onShowShortcuts,
@@ -40,7 +43,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   fileName,
   onFileNameChange,
 }) => {
-  const { isDarkMode, viewMode, accentPreset, setAccentPreset, customAccentHex, setCustomAccentHex } = useStore()
+  const { isDarkMode, viewMode, accentPreset, setAccentPreset, customAccentHex, setCustomAccentHex, scrollSync, toggleScrollSync } = useStore()
   const fileNameRef = useRef<HTMLDivElement>(null)
   const [fileMenuOpen, setFileMenuOpen] = useState(false)
   const fileMenuRef = useRef<HTMLDivElement>(null)
@@ -158,6 +161,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               {menuDivider()}
               {menuItem('Export PDF', onExportPDF, `${mod}P`)}
               {menuItem('Export HTML', onExportHTML)}
+              {menuItem('Copy HTML', onCopyHTML)}
               {menuItem('Share as URL', onShare)}
               {menuDivider()}
               {menuItem('Close All Tabs', onCloseAll)}
@@ -313,6 +317,19 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               </div>
             )}
           </div>
+        )}
+
+        <SyntaxThemePicker />
+
+        {viewMode === 'split' && (
+          <button
+            onClick={toggleScrollSync}
+            className="icon-btn"
+            aria-pressed={scrollSync}
+            title={scrollSync ? 'Scroll sync is on: click to scroll each side on its own' : 'Scroll sync is off: click to link both sides'}
+          >
+            {scrollSync ? '🔗' : '🔓'}
+          </button>
         )}
 
         <button onClick={cycleViewMode} title="Cycle view: Split / Editor / Preview">
